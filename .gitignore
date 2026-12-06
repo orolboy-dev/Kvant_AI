@@ -1,0 +1,7 @@
+node_modules/
+.env
+.kvant.session
+dist/
+npm-debug.log*
+dist-*/
+node_modules/

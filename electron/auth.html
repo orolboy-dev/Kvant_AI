@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'">
+    <title>Telegram kirish</title>
+    <link rel="stylesheet" href="auth.css">
+  </head>
+  <body>
+    <main class="auth-card">
+      <div class="auth-mark">K</div>
+      <h1 id="authTitle">Telegram kirish</h1>
+      <p id="authDescription">Telegram hisobingizni ulang.</p>
+      <form id="authForm">
+        <input id="authInput" type="text" autocomplete="off" aria-label="Telegram ma'lumoti" autofocus>
+        <div class="auth-actions">
+          <button id="cancelButton" type="button">Bekor qilish</button>
+          <button id="submitButton" type="submit">Davom etish</button>
+        </div>
+      </form>
+    </main>
+    <script src="auth.js"></script>
+  </body>
+</html>

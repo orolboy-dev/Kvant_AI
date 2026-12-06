@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'">
+    <title>Kvant sozlamalari</title>
+    <link rel="stylesheet" href="setup.css">
+  </head>
+  <body>
+    <main class="setup-card">
+      <div class="setup-mark">K</div>
+      <h1>Kvant sozlamalari</h1>
+      <p>Ma'lumotlar shu kompyuterdagi <code>%APPDATA%\Kvant\.env</code> fayliga saqlanadi va installer ichiga kiritilmaydi.</p>
+
+      <form id="setupForm">
+        <label>Telegram API ID
+          <input id="apiId" type="text" inputmode="numeric" autocomplete="off" required>
+        </label>
+        <label>Telegram API hash
+          <input id="apiHash" type="text" autocomplete="off" required>
+        </label>
+        <label>Telefon raqami
+          <input id="phone" type="tel" placeholder="+998..." autocomplete="off">
+        </label>
+        <label>Gemini API kaliti
+          <input id="geminiKey" type="password" autocomplete="off" required>
+        </label>
+        <label>Gemini model
+          <input id="model" type="text" value="gemini-3.5-flash-lite" autocomplete="off" required>
+        </label>
+        <p id="error" class="error" role="alert"></p>
+        <div class="setup-actions">
+          <button id="cancelButton" type="button">Chiqish</button>
+          <button id="saveButton" type="submit">Saqlash va davom etish</button>
+        </div>
+      </form>
+    </main>
+    <script src="setup.js"></script>
+  </body>
+</html>

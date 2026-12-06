@@ -1,0 +1,70 @@
+{
+  "name": "kvant",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Kvant Windows desktop AI assistant",
+  "author": "Jumanazarov O'rolboy",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "cli": "node --env-file=.env kvant.js",
+    "check": "node --check kvant.js && node --check ai.js && node --check contacts.js && node --check apps.js && node --check browser.js && node --check computer.js && node --check document-reader.js && node --check document-editor.js && node --check office-files.js && node --check office-agent.js && node --check project-agent.js && node --check runtime.js && node --check electron/main.js && node --check electron/preload.js && node --check electron/renderer.js && node --check electron/attachments.js && node --check electron/auth-preload.js && node --check electron/auth.js && node --check electron/setup-preload.js && node --check electron/setup.js",
+    "test": "node --test",
+    "dist": "electron-builder",
+    "dist:win": "electron-builder --win"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "telegram": "^2.26.22"
+  },
+  "devDependencies": {
+    "dompurify": "^3.5.0",
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0",
+    "katex": "^0.19.1",
+    "marked": "^18.3.0"
+  },
+  "overrides": {
+    "minimatch": "^11.0.1"
+  },
+  "build": {
+    "appId": "com.kvant.desktop",
+    "productName": "Kvant",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "electron/**/*",
+      "ai.js",
+      "apps.js",
+      "browser.js",
+      "computer.js",
+      "document-reader.js",
+      "document-editor.js",
+      "office-files.js",
+      "office-agent.js",
+      "project-agent.js",
+      "contacts.js",
+      "runtime.js",
+      "package.json"
+    ],
+    "win": {
+      "icon": "electron/icon.ico",
+      "target": [
+        "nsis"
+      ],
+      "artifactName": "${productName}-${version}-Setup.${ext}"
+    },
+    "extraResources": [
+      {
+        "from": "smart-office",
+        "to": "smart-office"
+      }
+    ],
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "npmRebuild": false
+  }
+}
